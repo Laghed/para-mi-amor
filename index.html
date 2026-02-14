@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff4e8b, #ff1e56);
+    font-family: 'Arial', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 600px;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    background-color: white;
+    color: #ff1e56;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ffe3ec;
+}
+
+#mensaje {
+    margin-top: 20px;
+    font-size: 20px;
+    display: none;
+}
+
+.corazon {
+    position: absolute;
+    font-size: 20px;
+    animation: flotar 5s linear infinite;
+}
+
+@keyframes flotar {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Feliz San Valentín ❤️</h1>
+    <button onclick="mostrarMensaje()">Ábreme</button>
+    <div id="mensaje">
+        <p>
+        Amor mío, aunque la distancia nos separe,
+        mi corazón siempre encuentra el camino hacia ti.
+        Eres mi persona favorita,
+        mi paz,
+        mi sueño más bonito hecho realidad.
+        Te amo más de lo que las palabras pueden explicar.
+        ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+function mostrarMensaje() {
+    document.getElementById("mensaje").style.display = "block";
+}
+
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
